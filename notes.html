@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+<style>
+  /* Optional: put 1942.ttf (1942 report) in the same folder as this file and it loads first. */
+  @font-face {
+    font-family: "1942 report";
+    src: local("1942 report"), local("1942Report"), url("1942.ttf") format("truetype");
+    font-display: swap;
+  }
+  :root {
+    --paper: #d9cfb5;
+    --sticky: #fbf3b2;
+    --ink: #2a251c;
+    --muted: #7d7157;
+    --red: #c62a22;
+    --mono: "1942 report", "Special Elite", "American Typewriter", "Courier New", Courier, monospace;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .1 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23a)' opacity='.35'/%3E%3C/svg%3E");
+    --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .2 0 0 0 0 .1 1.4 0 0 0 -.45'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 2.2 0 0 0 -.9'/%3E%3C/filter%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .7' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 1.3 0 0 0 -.55'/%3E%3C/filter%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .08 3 0 0 0 -1.9'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23b)' opacity='.55'/%3E%3Crect width='800' height='800' filter='url(%23c)' opacity='.45'/%3E%3Crect width='800' height='800' filter='url(%23d)' opacity='.28'/%3E%3Crect width='800' height='800' filter='url(%23a)' opacity='.6'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font: 15px/1.5 var(--mono);
+    text-shadow: 0 0 1px rgba(42,37,28,.35);
+    position: relative;
+    padding: env(safe-area-inset-top, 0px) 0 calc(env(safe-area-inset-bottom, 0px) + 56px);
+  }
+  /* Used paper: grain, stains, fibers, folds, worn edges */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 49.75%, rgba(70,50,20,.22) 49.95%, rgba(255,250,230,.35) 50.1%, transparent 50.3%),
+      linear-gradient(180deg, transparent 33.1%, rgba(70,50,20,.16) 33.3%, rgba(255,250,230,.28) 33.45%, transparent 33.65%),
+      linear-gradient(180deg, transparent 66.4%, rgba(70,50,20,.16) 66.6%, rgba(255,250,230,.28) 66.75%, transparent 66.95%),
+      radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(95,65,25,.38) 100%),
+      var(--tex),
+      var(--paper);
+    box-shadow: inset 0 0 90px rgba(95,65,25,.45), inset 0 0 8px rgba(60,40,15,.55);
+  }
+
+  header { text-align: center; padding: 34px 16px 10px; }
+  h1 { font: 400 2.5rem/1 var(--mono); margin: 0; letter-spacing: 0.06em; background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+            url("cows.jpg") center 60% / cover no-repeat; height: 220px; display: flex; align-items: center; justify-content: center; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.6);}
+  /* header svg { display: block; margin: 4px auto 0; width: 150px; height: 10px; } */
+
+  .layout { display: grid; grid-template-columns: 200px 1fr; gap: 24px; max-width: 1180px; margin: 28px auto 0; padding: 0 20px; }
+
+  nav { padding-top: 6px; padding-left: 40px; }
+  nav button {
+    display: block; width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+    font: inherit; color: var(--ink); padding: 7px 0; margin: 0 0 3px;
+  }
+  nav button:hover { text-decoration: underline; }
+  nav button[aria-current="true"] { color: var(--red); text-decoration: underline; }
+  nav button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  nav .new { display: block; margin-top: 22px; color: var(--muted); font-size: 0.9rem; }
+
+  #board { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+  .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+  .note {
+    background: var(--grain), var(--sticky);
+    padding: 12px 12px 10px;
+    box-shadow: 1px 2px 3px rgba(60,50,30,.28);
+    overflow-wrap: anywhere;
+  }
+  .note p { margin: 0; white-space: pre-wrap; }
+  .note a { color: #1a2f8a; }
+  .note a:visited { color: #5a2a6e; }
+  .note .go { display: inline-block; }
+  .note p + .go { margin-top: 1px; }
+  .date { display: block; margin-top: 8px; font-size: 0.74rem; color: var(--muted); }
+
+  .msg { color: var(--muted); padding: 6px 0; }
+  .banner { grid-column: 1 / -1; background: var(--grain), var(--sticky); padding: 10px 14px; box-shadow: 1px 2px 3px rgba(60,50,30,.28); font-size: 0.88rem; }
+  .banner:empty { display: none; }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; gap: 14px; margin-top: 12px; padding: 0 14px; }
+    nav { padding: 0; display: flex; gap: 4px 16px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav button { width: auto; margin: 0; padding: 8px 2px; }
+    nav .new { margin: 0; padding: 8px 2px; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="pageTitle">DAIRY OF A MADMAN: notes:</h1>
+  <!--  <svg viewBox="0 0 150 10" aria-hidden="true"><path d="M3 6 C30 2, 60 8, 90 4 S135 5, 147 3" fill="none" stroke="#2a251c" stroke-width="2" stroke-linecap="round"/></svg> -->
+</header>
+
+<div class="layout">
+  <div class="banner" id="banner" role="status"></div>
+  <nav id="menu" aria-label="Topics"></nav>
+  <main id="board"></main>
+</div>
+
+<script>
+/* ---------- SETTINGS: change these ---------- */
+const CONFIG = {
+  // Google Sheet > File > Share > Publish to web > pick the form responses sheet > CSV > Publish.
+  // Paste the link here. It ends in output=csv
+  csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTxRhD5UgqZEQLBn6OKgZBOyo0WLiIoWOMpt4yFUTVHVM43xFYI318dHUIUwk-M8eah4tRADs0dDtkw/pub?gid=1365537357&single=true&output=csv",
+  // Google Form > Send > link icon. Used for the small "+ new note" link. Leave "" to hide it.
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeaq_mvmW0aTdnbLWHlQPTYZI6BXo_zWtP44fWqo6tfUW6KuA/viewform?usp=publish-editor",
+  // Column names in your sheet (not case sensitive)
+  columns: { time: "timestamp", note: "note", link: "link", topic: "topic" }
+};
+/* -------------------------------------------- */
+
+const DEMO_CSV = [
+  'Timestamp,note,link,topic',
+  '11/27/2026 18:20:00,"jokerman font",,look',
+  '11/26/2026 12:02:10,"marinate tofu in baking soda (15-20min) before air frying",,food',
+  '11/24/2026 09:05:12,"how to crochet a rosary (youtube tutorial)",https://example.com,"watch, think"',
+  '11/21/2026 20:41:00,"public domain image libraries",https://example.com,reference',
+  '11/18/2026 08:15:30,"a handmade web by J.R. Carpenter (about handmade web pages as artform, diy aesthetics, web 1.0, distance from web)",https://example.com,read',
+  '11/13/2026 17:13:27,"test note",,'
+].join('\n');
+
+const $ = (id) => document.getElementById(id);
+const state = { notes: [], topic: "" };
+let cards = [];
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ""; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ""));
+}
+
+function parseDate(s) {
+  s = (s || "").trim();
+  const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if (m) return new Date(+m[3], +m[1] - 1, +m[2], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  const d = new Date(s);
+  return isNaN(d) ? null : d;
+}
+
+function toNotes(csv) {
+  const rows = parseCSV(csv);
+  if (rows.length < 2) return [];
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const idx = (name, fallback) => {
+    let i = head.indexOf(String(name).toLowerCase());
+    return i >= 0 ? i : fallback;
+  };
+  const iTime = idx(CONFIG.columns.time, 0);
+  const iNote = idx(CONFIG.columns.note, 1);
+  const iLink = idx(CONFIG.columns.link, 2);
+  const iTopic = idx(CONFIG.columns.topic, 3);
+  return rows.slice(1).map((r, n) => ({
+    order: n,
+    date: parseDate(r[iTime]),
+    note: (r[iNote] || "").trim(),
+    link: (r[iLink] || "").trim(),
+    topics: (r[iTopic] || "").split(",").map(t => t.trim().toLowerCase()).filter(Boolean)
+  })).filter(n => n.note || n.link)
+     // newest first; rows with no date fall back to sheet order (later row = newer)
+     .sort((a, b) => (b.date ? +b.date : 0) - (a.date ? +a.date : 0) || b.order - a.order);
+}
+
+function safeUrl(u) {
+  try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; }
+  catch (e) { return ""; }
+}
+
+function addText(el, text) {
+  text.split(/(https?:\/\/[^\s<>"']+)/g).forEach(part => {
+    if (!part) return;
+    if (/^https?:\/\//.test(part)) {
+      const trail = part.match(/[.,;:!?)]+$/);
+      const clean = trail ? part.slice(0, -trail[0].length) : part;
+      const a = document.createElement("a");
+      a.href = safeUrl(clean) || "#"; a.textContent = clean;
+      a.target = "_blank"; a.rel = "noopener noreferrer";
+      el.appendChild(a);
+      if (trail) el.appendChild(document.createTextNode(trail[0]));
+    } else el.appendChild(document.createTextNode(part));
+  });
+}
+
+function buildCard(n) {
+  const card = document.createElement("article"); card.className = "note";
+  if (n.note) { const p = document.createElement("p"); addText(p, n.note); card.appendChild(p); }
+  const href = safeUrl(n.link);
+  if (href) {
+    const a = document.createElement("a"); a.className = "go"; a.href = href; a.textContent = "link";
+    a.target = "_blank"; a.rel = "noopener noreferrer"; card.appendChild(a);
+  }
+  if (n.date) {
+    const t = document.createElement("time"); t.className = "date";
+    t.dateTime = n.date.toISOString();
+    t.textContent = n.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toLowerCase();
+    card.appendChild(t);
+  }
+  return card;
+}
+
+function columnCount() {
+  const w = $("board").clientWidth;
+  return w >= 840 ? 3 : w >= 520 ? 2 : 1;
+}
+
+/* Place each note, newest first, into the shortest column. */
+function layout() {
+  const board = $("board"); board.textContent = "";
+  if (!cards.length) {
+    const p = document.createElement("p"); p.className = "msg";
+    p.textContent = state.notes.length ? "no notes in this topic." : "no notes yet.";
+    board.appendChild(p); return;
+  }
+  const cols = Array.from({ length: columnCount() }, () => {
+    const c = document.createElement("div"); c.className = "col"; board.appendChild(c); return c;
+  });
+  cards.forEach(card => {
+    let best = cols[0];
+    cols.forEach(c => { if (c.offsetHeight < best.offsetHeight) best = c; });
+    best.appendChild(card);
+  });
+}
+
+function render() {
+  const shown = state.notes.filter(n => !state.topic || n.topics.includes(state.topic));
+  cards = shown.map(buildCard);
+  layout();
+}
+
+function renderMenu() {
+  const topics = [...new Set(state.notes.flatMap(n => n.topics))].sort((a, b) => a.localeCompare(b));
+  if (state.topic && !topics.includes(state.topic)) state.topic = "";
+  const menu = $("menu"); menu.textContent = "";
+  ["", ...topics].forEach(t => {
+    const b = document.createElement("button"); b.type = "button";
+    b.textContent = t || "ALL";
+    b.setAttribute("aria-current", String(state.topic === t));
+    b.addEventListener("click", () => { state.topic = t; renderMenu(); render(); });
+    menu.appendChild(b);
+  });
+  if (CONFIG.formUrl) {
+    const a = document.createElement("a"); a.className = "new"; a.href = CONFIG.formUrl; a.textContent = "+ new note";
+    a.target = "_blank"; a.rel = "noopener noreferrer"; menu.appendChild(a);
+  }
+}
+
+async function load() {
+  const KEY = "notes-cache-v2";
+  let banner = "";
+  if (!CONFIG.csvUrl) {
+    state.notes = toNotes(DEMO_CSV);
+    banner = "these are sample notes. put your sheet link in CONFIG.csvUrl to show your own.";
+  } else {
+    try {
+      const sep = CONFIG.csvUrl.includes("?") ? "&" : "?";
+      const res = await fetch(CONFIG.csvUrl + sep + "t=" + Date.now());
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      state.notes = toNotes(text);
+      try { localStorage.setItem(KEY, text); } catch (e) {}
+    } catch (err) {
+      let cached = null;
+      try { cached = localStorage.getItem(KEY); } catch (e) {}
+      if (cached) { state.notes = toNotes(cached); banner = "offline. showing the notes from your last visit."; }
+      else banner = "the notes didn’t load. check that the sheet is published as csv, then reload.";
+    }
+  }
+  $("banner").textContent = banner;
+  renderMenu(); render();
+}
+
+let resizeTimer, lastCols = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { const n = columnCount(); if (n !== lastCols) { lastCols = n; layout(); } }, 120);
+});
+lastCols = columnCount();
+load();
+</script>
+</body>
+</html>
