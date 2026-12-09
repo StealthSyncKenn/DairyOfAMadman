@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const stylesheetUrl = new URL("../css/christmas.css", document.currentScript.src).href;
+  const stylesheetUrl = new URL("../css/christmas.css" + new URL(document.currentScript.src).search, document.currentScript.src).href;
   const root = document.documentElement;
   let stylesheet;
   let lights;

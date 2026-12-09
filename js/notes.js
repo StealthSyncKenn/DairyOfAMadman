@@ -78,6 +78,14 @@ function safeUrl(u) {
   catch (e) { return ""; }
 }
 
+// Opens in a new tab and says so to screen readers.
+function openInNewTab(a) {
+  a.target = "_blank"; a.rel = "noopener noreferrer";
+  const hint = document.createElement("span");
+  hint.className = "sr-only"; hint.textContent = " (opens in a new tab)";
+  a.appendChild(hint);
+}
+
 function addText(el, text) {
   text.split(/(https?:\/\/[^\s<>"']+)/g).forEach(part => {
     if (!part) return;
@@ -86,7 +94,7 @@ function addText(el, text) {
       const clean = trail ? part.slice(0, -trail[0].length) : part;
       const a = document.createElement("a");
       a.href = safeUrl(clean) || "#"; a.textContent = clean;
-      a.target = "_blank"; a.rel = "noopener noreferrer";
+      openInNewTab(a);
       el.appendChild(a);
       if (trail) el.appendChild(document.createTextNode(trail[0]));
     } else el.appendChild(document.createTextNode(part));
@@ -99,7 +107,7 @@ function buildCard(n) {
   const href = safeUrl(n.link);
   if (href) {
     const a = document.createElement("a"); a.className = "go"; a.href = href; a.textContent = "link";
-    a.target = "_blank"; a.rel = "noopener noreferrer"; card.appendChild(a);
+    openInNewTab(a); card.appendChild(a);
   }
   if (n.date) {
     const t = document.createElement("time"); t.className = "date";
@@ -152,7 +160,7 @@ function renderMenu() {
   });
   if (CONFIG.formUrl) {
     const a = document.createElement("a"); a.className = "new"; a.href = CONFIG.formUrl; a.textContent = "+ new note";
-    a.target = "_blank"; a.rel = "noopener noreferrer"; menu.appendChild(a);
+    openInNewTab(a); menu.appendChild(a);
   }
 }
 
@@ -165,7 +173,7 @@ async function load() {
   } else {
     try {
       const sep = CONFIG.csvUrl.includes("?") ? "&" : "?";
-      const res = await fetch(CONFIG.csvUrl + sep + "t=" + Date.now());
+      const res = await fetch(CONFIG.csvUrl + sep + "t=" + Math.floor(Date.now() / 60000));
       if (!res.ok) throw new Error("HTTP " + res.status);
       const text = await res.text();
       state.notes = toNotes(text);

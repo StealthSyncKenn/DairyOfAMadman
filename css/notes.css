@@ -37,7 +37,10 @@ nav button {
   font: inherit; color: var(--ink); padding: 7px 0; margin: 0 0 3px;
 }
 nav button:hover { text-decoration: underline; }
-nav button[aria-current="true"] { color: var(--red); text-decoration: underline; }
+nav button { position: relative; }
+nav button[aria-current="true"] { color: var(--red-text); font-weight: 700; text-decoration: underline; }
+/* A marker so the active topic isn't signalled by colour alone */
+nav button[aria-current="true"]::before { content: "\25B8"; position: absolute; left: -1.1em; }
 nav button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 nav .new { display: block; margin-top: 22px; color: var(--muted); font-size: 0.9rem; }
 
