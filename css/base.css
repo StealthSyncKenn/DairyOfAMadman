@@ -1,0 +1,53 @@
+/* Shared by every page: font, palette, reset, page background and header basics.
+   Page-specific styles live in home.css and notes.css; dark mode and the toggle are in theme.css. */
+
+/* Optional: put 1942.ttf (1942 report) in the assets folder and it loads first. */
+@font-face {
+  font-family: "1942 report";
+  src: local("1942 report"), local("1942Report"), url("../assets/1942.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --paper: #d9cfb5;
+  --sticky: #fbf3b2;
+  --ink: #2a251c;
+  --muted: #584e3b;
+  --red: #c62a22;
+  --mono: "1942 report", "Special Elite", "American Typewriter", "Courier New", Courier, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .1 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23a)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Fixed paper layer behind the page; each page supplies its own background. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px rgba(95,65,25,.45), inset 0 0 8px rgba(60,40,15,.55);
+}
+
+header { text-align: center; }
+
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: #fff;
+}

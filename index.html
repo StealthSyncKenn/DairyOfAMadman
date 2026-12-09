@@ -2,106 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dairy of a Madman</title>
+<meta name="description" content="All livestock are pure organic and humanely sourced from local stock. Video, audio, social links and notes from Dairy of a Madman.">
+<meta name="theme-color" content="#d9cfb5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1a15" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dairyofamadman.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dairy of a Madman">
+<meta property="og:title" content="Dairy of a Madman">
+<meta property="og:description" content="All livestock are pure organic and humanely sourced from local stock.">
+<meta property="og:url" content="https://dairyofamadman.com/">
+<meta property="og:image" content="https://dairyofamadman.com/assets/cows.jpg">
+<meta property="og:image:alt" content="Cows in a field under the title Dairy of a Madman">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
-<style>
-  @font-face {
-    font-family: "1942 report";
-    src: local("1942 report"), local("1942Report"), url("1942.ttf") format("truetype");
-    font-display: swap;
-  }
-  :root {
-    --paper: #d9cfb5;
-    --sticky: #fbf3b2;
-    --ink: #2a251c;
-    --muted: #7d7157;
-    --red: #c62a22;
-    --mono: "1942 report", "Special Elite", "American Typewriter", "Courier New", Courier, monospace;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .1 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23a)' opacity='.35'/%3E%3C/svg%3E");
-  }
-  * { box-sizing: border-box; }
-  html { min-height: 100%; background: var(--paper); -webkit-text-size-adjust: 100%; }
-  body {
-    position: relative;
-    min-height: 100vh;
-    margin: 0;
-    padding: env(safe-area-inset-top, 0px) 0 calc(env(safe-area-inset-bottom, 0px) + 48px);
-    color: var(--ink);
-    font: 16px/1.5 var(--mono);
-    text-shadow: 0 0 1px rgba(42,37,28,.25);
-  }
-  body::before {
-    position: fixed;
-    z-index: -1;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(95,65,25,.38) 100%),
-      var(--grain),
-      var(--paper);
-    box-shadow: inset 0 0 90px rgba(95,65,25,.45), inset 0 0 8px rgba(60,40,15,.55);
-    content: "";
-    pointer-events: none;
-  }
-  header { padding: 34px 16px 10px; text-align: center; }
-  h1 {
-    display: flex;
-    min-height: 220px;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 20px;
-    background: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)), url("cows.jpg") center 60% / cover no-repeat;
-    color: #fff;
-    font: 400 clamp(2rem, 6vw, 2.8rem)/1.15 var(--mono);
-    letter-spacing: .04em;
-    text-shadow: 0 2px 6px rgba(0,0,0,.7);
-  }
-  main { width: min(940px, 100%); margin: 22px auto 0; padding: 0 20px; }
-  .intro {
-    max-width: 760px;
-    margin: 0 auto 24px;
-    padding: 17px 20px;
-    background: var(--grain), var(--sticky);
-    box-shadow: 1px 2px 3px rgba(60,50,30,.28);
-    text-align: center;
-    font-size: 1.08rem;
-  }
-  .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .link-card {
-    display: flex;
-    min-height: 130px;
-    align-items: center;
-    gap: 18px;
-    padding: 15px 18px;
-    background: var(--grain), rgba(245,235,207,.88);
-    box-shadow: 1px 2px 3px rgba(60,50,30,.28);
-    color: var(--ink);
-    text-decoration: none;
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .link-card:hover { transform: translateY(-2px) rotate(-.3deg); box-shadow: 2px 5px 8px rgba(60,50,30,.3); }
-  .link-card:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-  .art { flex: 0 0 82px; width: 82px; height: 82px; color: var(--red); }
-  .art * { vector-effect: non-scaling-stroke; }
-  .link-card h2 { margin: 0 0 5px; font-size: 1.1rem; font-weight: 400; }
-  .link-card p { margin: 0; color: var(--muted); font-size: .85rem; }
-  .link-card .arrow { display: inline-block; margin-top: 6px; color: #1a2f8a; font-size: .85rem; }
-  footer { margin-top: 20px; color: var(--muted); font-size: .78rem; text-align: center; }
-  @media (max-width: 600px) {
-    header { padding: 16px 12px 8px; }
-    h1 { min-height: 175px; }
-    main { margin-top: 14px; padding: 0 14px; }
-    .links { grid-template-columns: 1fr; gap: 11px; }
-    .link-card { min-height: 112px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .link-card { transition: none; }
-    .link-card:hover { transform: none; }
-  }
-</style>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/theme.js"></script>
+<script src="js/seasons.js" defer></script>
 </head>
 <body>
 <header>

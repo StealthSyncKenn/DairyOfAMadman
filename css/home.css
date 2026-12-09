@@ -1,0 +1,74 @@
+/* Home page (index.html). Shared styles are in base.css. */
+
+html { min-height: 100%; }
+
+body {
+  padding: env(safe-area-inset-top, 0px) 0 calc(env(safe-area-inset-bottom, 0px) + 48px);
+  font: 16px/1.5 var(--mono);
+  text-shadow: 0 0 1px rgba(42,37,28,.25);
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(95,65,25,.38) 100%),
+    var(--grain),
+    var(--paper);
+}
+
+h1 {
+  min-height: 220px;
+  padding: 20px;
+  background: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)), url("../assets/cows.jpg") center 60% / cover no-repeat;
+  font: 400 clamp(2rem, 6vw, 2.8rem)/1.15 var(--mono);
+  letter-spacing: .04em;
+  text-shadow: 0 2px 6px rgba(0,0,0,.7);
+}
+
+main { width: min(940px, 100%); margin: 22px auto 0; padding: 0 20px; }
+
+.intro {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 17px 20px;
+  background: var(--grain), var(--sticky);
+  box-shadow: 1px 2px 3px rgba(60,50,30,.28);
+  text-align: center;
+  font-size: 1.08rem;
+}
+
+.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+.link-card {
+  display: flex;
+  min-height: 130px;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 18px;
+  background: var(--grain), rgba(245,235,207,.88);
+  box-shadow: 1px 2px 3px rgba(60,50,30,.28);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.link-card:hover { transform: translateY(-2px) rotate(-.3deg); box-shadow: 2px 5px 8px rgba(60,50,30,.3); }
+.link-card:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.link-card h2 { margin: 0 0 5px; font-size: 1.1rem; font-weight: 400; }
+.link-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+.link-card .arrow { display: inline-block; margin-top: 6px; color: #1a2f8a; font-size: .85rem; }
+
+.art { flex: 0 0 82px; width: 82px; height: 82px; color: var(--red); }
+.art * { vector-effect: non-scaling-stroke; }
+
+footer { margin-top: 20px; color: var(--muted); font-size: .78rem; text-align: center; }
+
+@media (max-width: 600px) {
+  h1 { min-height: 175px; }
+  main { margin-top: 14px; padding: 0 14px; }
+  .links { grid-template-columns: 1fr; gap: 11px; }
+  .link-card { min-height: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-card { transition: none; }
+  .link-card:hover { transform: none; }
+}

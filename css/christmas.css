@@ -1,0 +1,131 @@
+/* Christmas decorations, loaded and created by seasons.js from the day after
+   US Thanksgiving until December 26 at 00:00, in the visitor's local time.
+   Decorative only: no pointer events, layout changes, or canvas. */
+
+html[data-season="christmas"] {
+    --season-snow: #ffffff;
+    --season-snow-alpha: 0.6;
+}
+
+html[data-season="christmas"][data-bs-theme="dark"] {
+    --season-snow: #ffffff;
+    --season-snow-alpha: 0.85;
+}
+
+/* Keep snow above the paper texture but behind the page content. */
+html[data-season="christmas"] body {
+    isolation: isolate;
+}
+
+html[data-season="christmas"] header {
+    position: relative;
+}
+
+/* Lights */
+html[data-season="christmas"] .season-lights {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1px;
+    height: 32px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    pointer-events: none;
+    overflow: visible;
+}
+
+html[data-season="christmas"] .season-lights::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+html[data-season="christmas"] .season-light {
+    position: relative;
+    flex-shrink: 0;
+    width: 13px;
+    height: 30px;
+    margin-top: 2px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--light-color, #e53935);
+    opacity: 0.95;
+    box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.9), 0 0 16px 5px rgba(255, 255, 255, 0.5);
+    animation: season-twinkle var(--light-dur, 5s) ease-in-out var(--light-delay, 0s) infinite;
+}
+
+html[data-season="christmas"] .season-light:nth-child(5n + 1) { --light-color: #e53935; }
+html[data-season="christmas"] .season-light:nth-child(5n + 2) { --light-color: #43a047; }
+html[data-season="christmas"] .season-light:nth-child(5n + 3) { --light-color: #1e88e5; }
+html[data-season="christmas"] .season-light:nth-child(5n + 4) { --light-color: #ffc107; }
+html[data-season="christmas"] .season-light:nth-child(5n) { --light-color: #8e24aa; }
+
+/* Each fade is half a cycle: 4.6s+ cycles mean every fade lasts 2.3s or more, so brightness changes well under 3 times a second. */
+html[data-season="christmas"] .season-light:nth-child(4n + 1) { --light-dur: 4.6s; }
+html[data-season="christmas"] .season-light:nth-child(4n + 2) { --light-dur: 5.8s; }
+html[data-season="christmas"] .season-light:nth-child(4n + 3) { --light-dur: 7s; }
+html[data-season="christmas"] .season-light:nth-child(4n) { --light-dur: 5.2s; }
+
+html[data-season="christmas"] .season-light:nth-child(3n + 1) { --light-delay: -0.7s; }
+html[data-season="christmas"] .season-light:nth-child(3n + 2) { --light-delay: -2.9s; }
+html[data-season="christmas"] .season-light:nth-child(3n) { --light-delay: -4.4s; }
+
+@keyframes season-twinkle {
+    0%, 100% {
+        opacity: 0.95;
+        box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.9), 0 0 16px 5px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        opacity: 0.35;
+        box-shadow: 0 0 3px 1px rgba(255, 255, 255, 0.2), 0 0 8px 2px rgba(255, 255, 255, 0.05);
+    }
+}
+
+/* Snow: behind the page content, above only the paper background */
+html[data-season="christmas"] .season-snow {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+html[data-season="christmas"] .season-flake {
+    position: absolute;
+    top: 0;
+    left: var(--x, 50%);
+    width: var(--s, 4px);
+    height: var(--s, 4px);
+    border-radius: 50%;
+    background: var(--season-snow);
+    opacity: var(--season-snow-alpha);
+    transform: translate3d(0, -10px, 0);
+    animation: season-fall var(--dur, 28s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes season-fall {
+    from { transform: translate3d(0, -10px, 0); }
+    to { transform: translate3d(var(--drift, 0px), calc(100vh + 10px), 0); }
+}
+
+/* Pause while the tab is hidden (set by seasons.js) */
+html[data-season="christmas"] .season-lights.is-paused .season-light,
+html[data-season="christmas"] .season-snow.is-paused .season-flake {
+    animation-play-state: paused;
+}
+
+/* Reduced motion and high contrast: static lights, no snow */
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    html[data-season="christmas"] .season-light { animation: none; opacity: 0.95; }
+    html[data-season="christmas"] .season-snow { display: none; }
+}
+
+html[data-season="christmas"][data-view="contrast"] .season-light { animation: none; opacity: 0.95; }
+html[data-season="christmas"][data-view="contrast"] .season-snow { display: none; }
