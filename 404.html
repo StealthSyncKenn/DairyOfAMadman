@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | Dairy of a Madman</title>
 <meta name="robots" content="noindex">
@@ -10,15 +10,14 @@
 <meta name="theme-color" content="#1d1a15" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
 <!-- Root-absolute paths: this page is served for missing URLs at any depth. -->
-<link rel="stylesheet" href="/css/base.css?v=2">
-<link rel="stylesheet" href="/css/home.css?v=2">
-<link rel="stylesheet" href="/css/theme.css?v=2">
-<script src="/js/theme.js?v=2"></script>
-<script src="/js/seasons.js?v=2" defer></script>
+<link rel="preload" href="/assets/1942.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css?v=9745ffb3">
+<link rel="stylesheet" href="/css/home.css?v=9745ffb3">
+<link rel="stylesheet" href="/css/theme.css?v=9745ffb3">
+<script src="/js/theme.js?v=9745ffb3"></script>
+<script src="/js/seasons.js?v=9745ffb3" defer></script>
+<script src="/js/footer.js?v=9745ffb3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -36,5 +35,8 @@
     </a>
   </nav>
 </main>
+<footer class="site-footer">
+  <p>&copy; <span data-year>2026</span> abstract visionsound productions. email <span data-email>visionsound [at] proton [dot] me</span> if you have problems with that or anything else on my playground. The cows will answer you or not, depending on their moooooood.</p>
+</footer>
 </body>
 </html>

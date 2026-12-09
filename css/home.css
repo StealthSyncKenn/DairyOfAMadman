@@ -19,6 +19,8 @@ h1 {
   min-height: 220px;
   padding: 20px;
   background: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)), url("../assets/cows.jpg") center 60% / cover no-repeat;
+  /* Browsers without image-set() type() support ignore this line and keep the JPEG above. */
+  background-image: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)), image-set(url("../assets/cows.avif") type("image/avif"), url("../assets/cows.webp") type("image/webp"), url("../assets/cows.jpg") type("image/jpeg"));
   font: 400 clamp(2rem, 6vw, 2.8rem)/1.15 var(--mono);
   letter-spacing: .04em;
   text-shadow: 0 2px 6px rgba(0,0,0,.7);
@@ -59,7 +61,7 @@ main { width: min(940px, 100%); margin: 22px auto 0; padding: 0 20px; }
 .art { flex: 0 0 82px; width: 82px; height: 82px; color: var(--red); }
 .art * { vector-effect: non-scaling-stroke; }
 
-footer { margin-top: 20px; color: var(--muted); font-size: .78rem; text-align: center; }
+.tagline { margin: 20px 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
 
 @media (max-width: 600px) {
   h1 { min-height: 175px; }

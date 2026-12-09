@@ -1,0 +1,12 @@
+#!/bin/sh
+# Re-stamps the ?v= cache-busting versions in the HTML pages and stages the result.
+# Enable once per clone:  git config core.hooksPath .githooks
+
+PY=$(command -v python || command -v python3)
+if [ -z "$PY" ]; then
+  echo "pre-commit: python not found, skipping ?v= stamp. Run scripts/stamp_versions.py yourself." >&2
+  exit 0
+fi
+
+"$PY" scripts/stamp_versions.py || exit 1
+git add -- ./*.html
